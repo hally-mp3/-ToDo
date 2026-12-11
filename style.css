@@ -87,6 +87,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding-bottom: 14px;
   margin-bottom: 20px;
   border-bottom: 2px solid rgba(232, 184, 75, 0.3);
@@ -96,6 +97,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  white-space: nowrap;
 }
 
 .app-icon {
@@ -111,6 +113,7 @@ h1 {
   font-size: 26px;
   letter-spacing: 0.06em;
   color: #f7e6c8;
+  white-space: nowrap;
 }
 
 .header-tagline {
@@ -118,6 +121,7 @@ h1 {
   font-weight: bold;
   letter-spacing: 0.08em;
   color: #e6a95c;
+  white-space: nowrap;
 }
 
 /* 名言エリア（固定高さでボタン位置を完全固定・切り替え時の火のエフェクト対応） */
@@ -223,9 +227,10 @@ h1 {
   overflow: hidden;
 }
 
+/* 文字は指定した改行位置だけで改行する */
 .quote-text {
   margin: 0;
-  white-space: pre-line;
+  white-space: pre;
   font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "HGP行書体", "HG正楷書体-PRO", "MS PMincho", serif;
   font-size: 29px;
   font-weight: 900;
@@ -236,7 +241,7 @@ h1 {
 
 .quote-side {
   flex-shrink: 0;
-  width: 220px;
+  width: 230px;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -252,6 +257,7 @@ h1 {
   font-weight: bold;
   text-align: right;
   line-height: 1.4;
+  white-space: nowrap;
   color: #8c2d19;
 }
 
@@ -261,6 +267,7 @@ h1 {
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 0.04em;
+  white-space: nowrap;
   color: #fffaf2;
   background: linear-gradient(180deg, #c9462c 0%, #a32e18 100%);
   border: 1px solid #7d1f0e;
@@ -279,7 +286,7 @@ h1 {
   transform: translateY(1px);
 }
 
-/* タスク操作エリア（引き締まったカードパネル） */
+/* タスク操作エリア（LATCHの原則に基づく分類・階層構造） */
 .workspace {
   padding: 26px 32px;
   background: #faf3e6;
@@ -289,25 +296,35 @@ h1 {
 }
 
 .todo-form {
-  margin: 0 0 24px;
+  margin: 0 0 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e3c89e;
 }
 
-.todo-form label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 15px;
+.form-grid {
+  display: grid;
+  grid-template-columns: 2fr 180px 1.2fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field label {
+  margin-bottom: 6px;
+  font-size: 14px;
   font-weight: bold;
+  white-space: nowrap;
   color: #6e2c17;
 }
 
-.form-row {
-  display: flex;
-  gap: 10px;
-}
-
-.form-row input {
-  flex: 1;
-  padding: 11px 14px;
+.form-field input,
+.form-field select {
+  height: 44px;
+  padding: 0 12px;
   font-size: 15px;
   color: #261710;
   background: #ffffff;
@@ -315,15 +332,18 @@ h1 {
   border-radius: 4px;
 }
 
-.form-row input:focus {
+.form-field input:focus,
+.form-field select:focus {
   outline: none;
   border-color: #c9462c;
 }
 
-.form-row button {
-  padding: 11px 28px;
+.form-field-submit button {
+  height: 44px;
+  padding: 0 28px;
   font-size: 15px;
   font-weight: bold;
+  white-space: nowrap;
   color: #261409;
   background: linear-gradient(180deg, #f0c254 0%, #dba22e 100%);
   border: 1px solid #b37e17;
@@ -331,22 +351,72 @@ h1 {
   cursor: pointer;
 }
 
-.form-row button:hover {
+.form-field-submit button:hover {
   background: linear-gradient(180deg, #e07628 0%, #c45716 100%);
   color: #ffffff;
   border-color: #9c400b;
 }
 
+/* 一覧ヘッダーと優先度絞り込み（Hierarchy & Category） */
 .section-heading {
-  padding-bottom: 8px;
-  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
   border-bottom: 2px solid #e3c89e;
+}
+
+.heading-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
 }
 
 h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 19px;
+  white-space: nowrap;
   color: #9e2f1b;
+}
+
+.task-count {
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  color: #7a5c43;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  color: #6e2c17;
+  background: #f2e2c9;
+  border: 1px solid #d4a36a;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background: #e8cfa8;
+}
+
+.filter-btn.is-active {
+  color: #ffffff;
+  background: #b83b2b;
+  border-color: #8f2619;
 }
 
 .todo-list {
@@ -359,32 +429,111 @@ h2 {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 14px;
-  margin-bottom: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
   background: #ffffff;
-  border-left: 4px solid #d97228;
+  border-left: 5px solid #d97228;
   border-top: 1px solid #ead5b5;
   border-right: 1px solid #ead5b5;
   border-bottom: 1px solid #ead5b5;
   border-radius: 4px;
 }
 
+.todo-item[data-priority="must"] {
+  border-left-color: #b83b2b;
+}
+
+.todo-item[data-priority="should"] {
+  border-left-color: #d97228;
+}
+
+.todo-item[data-priority="want"] {
+  border-left-color: #dfa328;
+}
+
+.todo-item[data-priority="could"] {
+  border-left-color: #9c8873;
+}
+
 .todo-item input[type="checkbox"] {
+  flex-shrink: 0;
   width: 18px;
   height: 18px;
   accent-color: #b83b2b;
   cursor: pointer;
 }
 
-.todo-text {
+.todo-content {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.todo-text {
   font-size: 15px;
-  overflow-wrap: anywhere;
+  font-weight: 500;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* タグ群（優先度タグ・自由記述タグ） */
+.todo-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+/* 優先度タグ（Must, Should, Want, Could） */
+.badge-priority-must {
+  color: #ffffff;
+  background: #b83b2b;
+  border: 1px solid #8f2619;
+}
+
+.badge-priority-should {
+  color: #ffffff;
+  background: #d97228;
+  border: 1px solid #b55816;
+}
+
+.badge-priority-want {
+  color: #3b2408;
+  background: #f2c44e;
+  border: 1px solid #cc9b25;
+}
+
+.badge-priority-could {
+  color: #4f4134;
+  background: #e6dcd0;
+  border: 1px solid #c4b5a3;
+}
+
+/* 自由記述タグ */
+.badge-custom {
+  color: #783319;
+  background: #fcf1df;
+  border: 1px solid #d9a86c;
 }
 
 .completed {
   background: #f3eadc;
-  border-left-color: #b5a38e;
+  border-left-color: #b5a38e !important;
 }
 
 .completed .todo-text {
@@ -392,10 +541,16 @@ h2 {
   color: #8c7a6b;
 }
 
+.completed .badge {
+  opacity: 0.65;
+}
+
 .delete-button {
-  padding: 5px 12px;
+  flex-shrink: 0;
+  padding: 6px 14px;
   font-size: 13px;
   font-weight: bold;
+  white-space: nowrap;
   color: #8c2d19;
   background: #faebd7;
   border: 1px solid #d49b6a;
@@ -423,6 +578,21 @@ footer {
 }
 
 /* 画面幅が狭い端末向けの調整 */
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-field-main {
+    grid-column: 1 / -1;
+  }
+  .form-field-submit {
+    grid-column: 1 / -1;
+  }
+  .form-field-submit button {
+    width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
   body {
     padding: 16px;
@@ -434,7 +604,8 @@ footer {
     gap: 16px;
   }
   .quote-text {
-    font-size: 22px;
+    white-space: pre-line;
+    font-size: 21px;
   }
   .quote-side {
     width: 100%;
