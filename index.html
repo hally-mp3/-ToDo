@@ -31,17 +31,49 @@
 
     <section class="workspace">
       <form id="todo-form" class="todo-form">
-        <label for="todo-input">やること</label>
-        <div class="form-row">
-          <input id="todo-input" type="text" maxlength="100" placeholder="集中して取り組むタスクを入力..." required>
-          <button type="submit">追加</button>
+        <div class="form-grid">
+          <div class="form-field form-field-main">
+            <label for="todo-input">やること</label>
+            <input id="todo-input" type="text" maxlength="100" placeholder="集中して取り組むタスクを入力..." required>
+          </div>
+
+          <div class="form-field form-field-priority">
+            <label for="todo-priority">優先度タグ</label>
+            <select id="todo-priority">
+              <option value="must">Must（最優先）</option>
+              <option value="should" selected>Should（すべき）</option>
+              <option value="want">Want（やりたい）</option>
+              <option value="could">Could（できれば）</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field-tags">
+            <label for="todo-tags">自由記述タグ</label>
+            <input id="todo-tags" type="text" maxlength="60" placeholder="例: 英語, 復習（カンマ区切り）">
+          </div>
+
+          <div class="form-field form-field-submit">
+            <button type="submit">追加</button>
+          </div>
         </div>
       </form>
 
       <section class="todo-section" aria-labelledby="todo-heading">
         <div class="section-heading">
-          <h2 id="todo-heading">一覧</h2>
+          <div class="heading-left">
+            <h2 id="todo-heading">一覧</h2>
+            <span id="task-count" class="task-count"></span>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="優先度で絞り込み">
+            <button type="button" class="filter-btn is-active" data-filter="all">すべて</button>
+            <button type="button" class="filter-btn" data-filter="must">Must</button>
+            <button type="button" class="filter-btn" data-filter="should">Should</button>
+            <button type="button" class="filter-btn" data-filter="want">Want</button>
+            <button type="button" class="filter-btn" data-filter="could">Could</button>
+          </div>
         </div>
+
         <ul id="todo-list" class="todo-list"></ul>
         <p id="empty-message" class="empty-message">ToDoはありません。</p>
       </section>
